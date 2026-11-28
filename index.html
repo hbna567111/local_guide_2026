@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEJU, SLOWLY — 제주시 로컬 라이프스타일 가이드</title>
+  <meta
+    name="description"
+    content="제주시를 처음 방문하는 여행자를 위한 조용하고 감각적인 로컬 가이드. 유명한 관광지 대신 제주의 일상, 자연, 음식과 여유를 기록합니다."
+  />
+
+  <!-- Typography: Cormorant Garamond, Noto Serif KR, Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+  />
+
+  <!-- Tailwind CSS CDN & Brand Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6F4EF',
+            stone: '#EFECE4',
+            ivory: '#FCFBF8',
+            basalt: '#242320',
+            ash: '#6E6A63',
+            mist: '#9A958C',
+            moss: '#5E6B5A',
+            'moss-dark': '#475243',
+            limestone: '#E2DDD3',
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', '"Noto Serif KR"', 'Georgia', 'serif'],
+            serifkr: ['"Noto Serif KR"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Shared Custom Styles -->
+  <link rel="stylesheet" href="./css/custom.css" />
+</head>
+<body class="bg-linen text-basalt font-sans antialiased selection:bg-moss selection:text-linen">
+  <!-- Common Header -->
+  <header
+    id="site-header"
+    class="fixed top-0 inset-x-0 z-50 border-b border-transparent"
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a
+        href="./index.html"
+        class="group inline-flex items-baseline gap-2.5 focus:outline-none"
+        aria-label="JEJU, SLOWLY 홈으로 이동"
+      >
+        <span class="font-editorial text-xl sm:text-2xl tracking-[0.14em] font-medium text-basalt">
+          JEJU, SLOWLY
+        </span>
+        <span class="hidden sm:inline-block text-[10px] tracking-[0.22em] uppercase text-ash">
+          Local Guide
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-9 text-[13px] tracking-[0.14em] uppercase text-ash">
+        <a href="./index.html" data-nav-page="index.html" class="nav-link py-1 hover:text-basalt">
+          Home
+        </a>
+        <a href="./food.html" data-nav-page="food.html" class="nav-link py-1 hover:text-basalt">
+          Food
+        </a>
+        <a href="./places.html" data-nav-page="places.html" class="nav-link py-1 hover:text-basalt">
+          Places
+        </a>
+        <a href="./course.html" data-nav-page="course.html" class="nav-link py-1 hover:text-basalt">
+          Course
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden relative z-50 w-10 h-10 -mr-2 flex flex-col items-center justify-center gap-1.5 text-basalt focus:outline-none"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger-line hamburger-line-1 block w-5 h-[1.5px] bg-basalt"></span>
+        <span class="hamburger-line hamburger-line-2 block w-5 h-[1.5px] bg-basalt"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Responsive Mobile Menu Drawer -->
+  <div
+    id="mobile-menu"
+    aria-hidden="true"
+    class="fixed inset-0 z-40 md:hidden bg-linen/98 backdrop-blur-md flex flex-col justify-between px-6 pt-28 pb-10"
+  >
+    <nav aria-label="모바일 메뉴" class="flex flex-col border-t border-limestone">
+      <a
+        href="./index.html"
+        data-nav-page="index.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">01</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Home</span>
+        </div>
+        <span class="text-xs text-ash">제주시의 결</span>
+      </a>
+      <a
+        href="./food.html"
+        data-nav-page="food.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">02</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Food</span>
+        </div>
+        <span class="text-xs text-ash">로컬 식사와 커피</span>
+      </a>
+      <a
+        href="./places.html"
+        data-nav-page="places.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">03</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Places</span>
+        </div>
+        <span class="text-xs text-ash">조용한 공간과 자연</span>
+      </a>
+      <a
+        href="./course.html"
+        data-nav-page="course.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">04</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Course</span>
+        </div>
+        <span class="text-xs text-ash">느린 하루 코스</span>
+      </a>
+    </nav>
+
+    <div class="flex items-center justify-between text-xs tracking-[0.12em] uppercase text-ash pt-6 border-t border-limestone">
+      <span>Issue 01 · Jeju City</span>
+      <span>33°30'N 126°32'E</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="pt-16 sm:pt-20">
+    <!-- 1. Editorial Hero Section -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 sm:pt-7 pb-14 sm:pb-20">
+      <!-- Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 sm:pb-4 border-b border-limestone text-[11px] tracking-[0.2em] uppercase text-ash">
+        <span>Issue 01 — Jeju City Field Guide</span>
+        <span class="hidden sm:inline">33°30'N 126°32'E · Quiet Local Archive</span>
+      </div>
+
+      <!-- Hero Copy & CTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 pt-6 sm:pt-8 pb-8 sm:pb-11 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-editorial italic text-lg sm:text-xl text-moss mb-2.5">
+            An unhurried guide for first-time visitors
+          </p>
+          <h1 class="font-serifkr text-3xl sm:text-5xl lg:text-[52px] font-light leading-[1.32] tracking-[-0.02em] text-basalt">
+            유명한 곳보다,<br />
+            마음이 머무는 제주시의 오후
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <p class="text-sm sm:text-[15px] text-ash leading-[1.8]">
+            공항에서 차로 10~15분. 북적이는 명소 대신 오래된 돌담과 바다가
+            나란히 놓인 제주시의 일상을 천천히 걸어보세요.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="./course.html"
+              class="inline-flex items-center justify-center px-6 py-3 bg-basalt text-linen text-xs tracking-[0.16em] uppercase hover:bg-moss transition-colors duration-300"
+            >
+              느린 코스 보기
+            </a>
+            <a
+              href="./places.html"
+              class="inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-basalt border-b border-basalt pb-1 hover:text-moss hover:border-moss transition-colors duration-300"
+            >
+              <span>공간 둘러보기</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Photograph -->
+      <figure class="reveal">
+        <div class="img-frame aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full">
+          <img
+            src="./assets/images/hero-jeju.jpg"
+            alt="늦은 오후 해무가 감도는 제주시 해안 돌담길 풍경"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-ash">
+          <span>제주시 해안 돌담길을 따라 걷는 늦은 오후</span>
+          <span class="font-editorial italic text-sm text-mist">Fig. 01 — Late Afternoon Along the Stone Wall</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Brand Philosophy / Slow Travel Principles -->
+    <section class="border-t border-limestone bg-ivory/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <!-- Left Editorial Statement -->
+          <div class="lg:col-span-5 reveal">
+            <span class="block text-[11px] tracking-[0.22em] uppercase text-moss mb-4">
+              Our Perspective
+            </span>
+            <h2 class="font-serifkr text-2xl sm:text-3xl font-light leading-[1.45] text-basalt mb-5">
+              체크리스트가 아니라,<br />
+              나만의 리듬으로 채우는 시간
+            </h2>
+            <p class="text-sm sm:text-[15px] text-ash leading-[1.85]">
+              JEJU, SLOWLY는 제주시를 처음 찾는 2030 여행자를 위한 로컬 가이드입니다.
+              꼭 가야 할 목록 대신, 혼자 머물기 좋은 식당과 빛이 드는 골목,
+              숨을 고를 수 있는 자연의 결을 기록합니다.
+            </p>
+          </div>
+
+          <!-- Right 3 Principles -->
+          <div class="lg:col-span-7 divide-y divide-limestone border-y border-limestone reveal">
+            <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-2 font-editorial text-lg text-moss">01</span>
+              <h3 class="sm:col-span-4 font-serifkr text-base sm:text-lg text-basalt">
+                유명세보다 일상성
+              </h3>
+              <p class="sm:col-span-6 text-sm text-ash leading-relaxed">
+                긴 줄 대신 동네 사람들이 아침을 여는 작은 식당과
+                로스터리의 온기를 먼저 살핍니다.
+              </p>
+            </div>
+
+            <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-2 font-editorial text-lg text-moss">02</span>
+              <h3 class="sm:col-span-4 font-serifkr text-base sm:text-lg text-basalt">
+                이동보다 체류
+              </h3>
+              <p class="sm:col-span-6 text-sm text-ash leading-relaxed">
+                하루에 여러 곳을 훑기보다, 마음에 드는 창가에 앉아
+                오후의 빛이 바뀌는 결을 바라봅니다.
+              </p>
+            </div>
+
+            <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-2 font-editorial text-lg text-moss">03</span>
+              <h3 class="sm:col-span-4 font-serifkr text-base sm:text-lg text-basalt">
+                소음보다 여백
+              </h3>
+              <p class="sm:col-span-6 text-sm text-ash leading-relaxed">
+                셔터 소리보다 파도와 바람, 책장 넘기는 소리가
+                여행의 배경이 되는 자리를 고릅니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Curated Chapters (Staggered Editorial Rhythm) -->
+    <section class="border-t border-limestone">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16 reveal">
+          <div>
+            <span class="block text-[11px] tracking-[0.22em] uppercase text-ash mb-2">
+              Curated Chapters
+            </span>
+            <h2 class="font-serifkr text-2xl sm:text-3xl font-light text-basalt">
+              제주시를 경험하는 세 가지 시선
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-ash max-w-sm">
+            음식, 공간, 그리고 하루의 동선. 원하는 결부터 천천히 열어보세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-10 items-start">
+          <!-- Chapter 01: Food -->
+          <a href="./food.html" class="group block reveal">
+            <div class="img-frame aspect-[4/5] mb-5">
+              <img
+                src="./assets/images/preview-food.jpg"
+                alt="햇살이 드는 제주 로컬 카페 테이블의 핸드드립 커피와 감귤 타르트"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-2">
+              <span>Chapter 01 · Food</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+            </div>
+            <h3 class="font-serifkr text-xl text-basalt mb-2 group-hover:text-moss transition-colors">
+              따뜻한 한 끼와 오후의 커피
+            </h3>
+            <p class="text-sm text-ash leading-relaxed">
+              혼자 식사하기 좋은 단정한 밥집과 제주 감귤·제철 재료를 다루는 조용한 티룸.
+            </p>
+          </a>
+
+          <!-- Chapter 02: Places (Staggered downward on desktop for rhythm) -->
+          <a href="./places.html" class="group block reveal md:mt-10">
+            <div class="img-frame aspect-[3/4] mb-5">
+              <img
+                src="./assets/images/preview-places.jpg"
+                alt="오후의 햇살이 비추는 제주 원도심의 현무암 돌담과 작은 책방 입구"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-2">
+              <span>Chapter 02 · Places</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+            </div>
+            <h3 class="font-serifkr text-xl text-basalt mb-2 group-hover:text-moss transition-colors">
+              돌담 골목, 서점 그리고 바다
+            </h3>
+            <p class="text-sm text-ash leading-relaxed">
+              원도심의 오래된 골목과 독립 서점, 한적하게 걷기 좋은 도심 인근 오름과 해안길.
+            </p>
+          </a>
+
+          <!-- Chapter 03: Course -->
+          <a href="./course.html" class="group block reveal">
+            <div class="img-frame aspect-[4/5] mb-5">
+              <img
+                src="./assets/images/preview-course.jpg"
+                alt="안개가 낮게 깔린 제주의 완만한 오름 능선과 산책길"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-2">
+              <span>Chapter 03 · Course</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+            </div>
+            <h3 class="font-serifkr text-xl text-basalt mb-2 group-hover:text-moss transition-colors">
+              동선 고민 없는 느린 하루
+            </h3>
+            <p class="text-sm text-ash leading-relaxed">
+              아침 산책부터 노을 지는 저녁까지, 처음 온 여행자도 무리 없이 걷는 시간대별 코스.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Jeju City Neighborhood Notes (Editorial Photo + Text Layout) -->
+    <section class="border-t border-limestone bg-stone">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pb-12 sm:pb-16 border-b border-limestone items-end reveal">
+          <div class="lg:col-span-7">
+            <span class="block text-[11px] tracking-[0.22em] uppercase text-moss mb-3">
+              Neighborhood Notes
+            </span>
+            <h2 class="font-serifkr text-2xl sm:text-4xl font-light text-basalt">
+              제주시에서 먼저 걸어볼 세 동네
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-sm sm:text-[15px] text-ash leading-[1.8]">
+            제주시내는 걸어서 닿을 수 있는 매력적인 구역이 많습니다.
+            첫날의 컨디션에 맞춰 한 동네만 깊게 둘러봐도 좋습니다.
+          </p>
+        </div>
+
+        <!-- Editorial Blocks -->
+        <div class="divide-y divide-limestone">
+          <!-- Neighborhood 01: 삼도이동 · 관덕정 일대 -->
+          <article class="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+            <div class="lg:col-span-7 group">
+              <div class="img-frame aspect-[16/10]">
+                <img
+                  src="./assets/images/preview-places.jpg"
+                  alt="삼도이동 원도심 골목과 돌담 풍경"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex flex-col justify-center">
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-3">
+                <span>01 · Old Town</span>
+                <span>공항에서 약 3.5~4km</span>
+              </div>
+              <h3 class="font-serifkr text-2xl text-basalt mb-4">
+                삼도이동 · 관덕정 일대
+              </h3>
+              <p class="text-sm sm:text-[15px] text-ash leading-[1.85] mb-5">
+                조선시대 제주성 안쪽이라 하여 지금도 '성안'이라 불리는 원도심.
+                보물 제322호 관덕정과 제주목 관아를 중심으로 옛 골목을 잇는
+                도보길 '성안올레'와 독립서점, 작은 문화공간들이 조용히 숨을 쉰다.
+              </p>
+              <div class="pt-4 border-t border-limestone/80 text-xs text-ash space-y-1">
+                <p>이동: 제주공항에서 택시 약 10~15분 / 버스 약 15~20분</p>
+                <p class="text-[11px] text-mist">출처: 제주관광공사(Visit Jeju) · 한국학중앙연구원 지역문화 아카이브</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Neighborhood 02: 용담동 · 탑동 해안길 (Reversed on desktop) -->
+          <article class="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+            <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-center">
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-3">
+                <span>02 · Coastal Walk</span>
+                <span>제주시 도심 해안</span>
+              </div>
+              <h3 class="font-serifkr text-2xl text-basalt mb-4">
+                용담동 · 탑동 해안길
+              </h3>
+              <p class="text-sm sm:text-[15px] text-ash leading-[1.85] mb-5">
+                용담동과 건입동 일대에 걸쳐 이어진 탑동광장과 해안 산책로.
+                바다 위로 낮게 날아오르는 비행기와 붉게 물드는 저녁 노을을
+                함께 바라보며, 여행의 첫날이나 마지막 오후를 천천히 정리하기 좋다.
+              </p>
+              <div class="pt-4 border-t border-limestone/80 text-xs text-ash space-y-1">
+                <p>특징: 공항 인접 도심 해안로, 일몰 산책 코스</p>
+                <p class="text-[11px] text-mist">출처: 제주시 도심 해안 산책로 안내 자료 종합</p>
+              </div>
+            </div>
+            <div class="lg:col-span-7 order-1 lg:order-2 group">
+              <div class="img-frame aspect-[3/2]">
+                <img
+                  src="./assets/images/hero-jeju.jpg"
+                  alt="용담동과 탑동 해안을 따라 이어진 제주 돌담과 바다"
+                  class="w-full h-full object-cover object-right"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- Neighborhood 03: 아라동 · 오름 자락 -->
+          <article class="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+            <div class="lg:col-span-6 group">
+              <div class="img-frame aspect-[4/3]">
+                <img
+                  src="./assets/images/preview-course.jpg"
+                  alt="안개가 낮게 낀 제주 중산간 오름 능선과 숲길"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-ash mb-3">
+                <span>03 · Forest &amp; Ridge</span>
+                <span>한라산 북쪽 중산간</span>
+              </div>
+              <h3 class="font-serifkr text-2xl text-basalt mb-4">
+                아라동 · 오름 자락
+              </h3>
+              <p class="text-sm sm:text-[15px] text-ash leading-[1.85] mb-5">
+                시내권에서 한라산 북쪽 기슭으로 올라가는 중산간 관문.
+                울창한 숲길이 정비된 권제오름(표고 297.7m)과 5·16도로 변
+                제주마방목지 일대로 이어지며, 도심과 다른 숲의 공기를 건넨다.
+              </p>
+              <div class="pt-4 border-t border-limestone/80 text-xs text-ash space-y-1">
+                <p>주요 지점: 권제오름(숲길 산책), 5·16도로 변 제주마방목지</p>
+                <p class="text-[11px] text-mist">출처: 제주시 오름 지리 정보 · 지역 아카이브</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Editorial Fact-Check Note -->
+        <div class="mt-4 pt-6 border-t border-limestone flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-ash">
+          <span>* 본 페이지의 지역·거리 정보는 제주관광공사(Visit Jeju) 및 공공 지역 아카이브를 기준으로 확인해 기재했습니다.</span>
+          <span class="text-mist">개별 매장 정보는 상세 페이지에서 별도 검수 예정</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Closing Editorial Invitation -->
+    <section class="border-t border-limestone">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-28 text-center reveal">
+        <p class="font-editorial italic text-xl sm:text-2xl text-moss mb-4">
+          Take your time in Jeju
+        </p>
+        <h2 class="font-serifkr text-2xl sm:text-4xl font-light leading-[1.45] text-basalt mb-6">
+          가벼운 신발과 얇은 겉옷 하나면 충분합니다.<br />
+          제주시의 느린 하루를 시작해 보세요.
+        </h2>
+        <p class="text-sm text-ash mb-9">
+          오전부터 저녁까지, 과하지 않게 채운 추천 동선이 준비되어 있습니다.
+        </p>
+        <a
+          href="./course.html"
+          class="inline-flex items-center gap-3 px-7 py-3.5 border border-basalt text-xs tracking-[0.18em] uppercase text-basalt hover:bg-basalt hover:text-linen transition-colors duration-300"
+        >
+          <span>하루 코스 살펴보기</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Common Footer -->
+  <footer class="border-t border-limestone bg-linen">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-limestone">
+        <div class="md:col-span-6">
+          <a href="./index.html" class="font-editorial text-xl tracking-[0.14em] text-basalt">
+            JEJU, SLOWLY
+          </a>
+          <p class="mt-3 text-sm text-ash max-w-sm leading-relaxed">
+            제주시를 처음 방문하는 여행자를 위한 조용하고 감각적인 로컬 아카이브.
+            일상과 자연, 음식과 여백을 기록합니다.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-mist mb-4">Pages</p>
+          <ul class="space-y-2.5 text-sm text-ash">
+            <li><a href="./index.html" class="hover:text-basalt transition-colors">Home — 제주시의 결</a></li>
+            <li><a href="./food.html" class="hover:text-basalt transition-colors">Food — 로컬 식사와 커피</a></li>
+            <li><a href="./places.html" class="hover:text-basalt transition-colors">Places — 공간과 자연</a></li>
+            <li><a href="./course.html" class="hover:text-basalt transition-colors">Course — 느린 하루 코스</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-mist mb-4">Archive Info</p>
+          <ul class="space-y-2 text-sm text-ash">
+            <li>Jeju City, South Korea</li>
+            <li>Issue 01 · Local Edition</li>
+            <li class="text-xs text-mist pt-1">33°30'N 126°32'E</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-mist">
+        <p>© <span data-current-year>2026</span> JEJU, SLOWLY. All rights reserved.</p>
+        <p class="font-editorial italic text-sm">Slow down, stay present.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Common Script -->
+  <script src="./js/common.js"></script>
+</body>
+</html>

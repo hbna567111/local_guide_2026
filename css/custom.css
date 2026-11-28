@@ -1,0 +1,166 @@
+/* ==========================================================================
+   JEJU, SLOWLY — Shared Brand Styles
+   Editorial Slow-Travel Guide for Jeju City
+   ========================================================================== */
+
+:root {
+  --bg-linen: #F6F4EF;
+  --bg-stone: #EFECE4;
+  --bg-ivory: #FCFBF8;
+  --ink-basalt: #242320;
+  --ink-ash: #6E6A63;
+  --ink-mist: #9A958C;
+  --accent-moss: #5E6B5A;
+  --accent-moss-dark: #475243;
+  --border-limestone: #E2DDD3;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-linen);
+  color: var(--ink-basalt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background-color: var(--bg-linen);
+  color: var(--ink-basalt);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--accent-moss);
+  color: var(--bg-linen);
+}
+
+/* Editorial Typography */
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+}
+
+.font-serif-kr {
+  font-family: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Header States */
+#site-header {
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+#site-header.is-scrolled {
+  background-color: rgba(246, 244, 239, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border-limestone);
+}
+
+/* Active Nav Link */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--ink-basalt);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-link.is-active {
+  color: var(--ink-basalt);
+  font-weight: 500;
+}
+
+/* Mobile Menu Drawer */
+#mobile-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+}
+
+#mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Hamburger Icon Animation */
+.hamburger-line {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transform-origin: center;
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-line-1 {
+  transform: translateY(4px) rotate(45deg);
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-line-2 {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Editorial Image Frame */
+.img-frame {
+  overflow: hidden;
+  background-color: var(--bg-stone);
+}
+
+.img-frame img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-frame img {
+  transform: scale(1.035);
+}
+
+/* Subtle Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .group:hover .img-frame img {
+    transform: none;
+  }
+}

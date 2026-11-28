@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Places — JEJU, SLOWLY</title>
+  <meta
+    name="description"
+    content="제주시의 해안 산책길, 오름, 독립서점, 편집숍, 골목을 조용한 산책과 발견의 시선으로 큐레이션합니다."
+  />
+
+  <!-- Typography: Cormorant Garamond, Noto Serif KR, Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+  />
+
+  <!-- Tailwind CSS CDN & Brand Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6F4EF',
+            stone: '#EFECE4',
+            ivory: '#FCFBF8',
+            basalt: '#242320',
+            ash: '#6E6A63',
+            mist: '#9A958C',
+            moss: '#5E6B5A',
+            'moss-dark': '#475243',
+            limestone: '#E2DDD3',
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', '"Noto Serif KR"', 'Georgia', 'serif'],
+            serifkr: ['"Noto Serif KR"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Shared Custom Styles -->
+  <link rel="stylesheet" href="./css/custom.css" />
+</head>
+<body class="bg-linen text-basalt font-sans antialiased selection:bg-moss selection:text-linen">
+  <!-- Common Header -->
+  <header
+    id="site-header"
+    class="fixed top-0 inset-x-0 z-50 border-b border-transparent"
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a
+        href="./index.html"
+        class="group inline-flex items-baseline gap-2.5 focus:outline-none"
+        aria-label="JEJU, SLOWLY 홈으로 이동"
+      >
+        <span class="font-editorial text-xl sm:text-2xl tracking-[0.14em] font-medium text-basalt">
+          JEJU, SLOWLY
+        </span>
+        <span class="hidden sm:inline-block text-[10px] tracking-[0.22em] uppercase text-ash">
+          Local Guide
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-9 text-[13px] tracking-[0.14em] uppercase text-ash">
+        <a href="./index.html" data-nav-page="index.html" class="nav-link py-1 hover:text-basalt">
+          Home
+        </a>
+        <a href="./food.html" data-nav-page="food.html" class="nav-link py-1 hover:text-basalt">
+          Food
+        </a>
+        <a href="./places.html" data-nav-page="places.html" class="nav-link py-1 hover:text-basalt">
+          Places
+        </a>
+        <a href="./course.html" data-nav-page="course.html" class="nav-link py-1 hover:text-basalt">
+          Course
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden relative z-50 w-10 h-10 -mr-2 flex flex-col items-center justify-center gap-1.5 text-basalt focus:outline-none"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger-line hamburger-line-1 block w-5 h-[1.5px] bg-basalt"></span>
+        <span class="hamburger-line hamburger-line-2 block w-5 h-[1.5px] bg-basalt"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Responsive Mobile Menu Drawer -->
+  <div
+    id="mobile-menu"
+    aria-hidden="true"
+    class="fixed inset-0 z-40 md:hidden bg-linen/98 backdrop-blur-md flex flex-col justify-between px-6 pt-28 pb-10"
+  >
+    <nav aria-label="모바일 메뉴" class="flex flex-col border-t border-limestone">
+      <a
+        href="./index.html"
+        data-nav-page="index.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">01</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Home</span>
+        </div>
+        <span class="text-xs text-ash">제주시의 결</span>
+      </a>
+      <a
+        href="./food.html"
+        data-nav-page="food.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">02</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Food</span>
+        </div>
+        <span class="text-xs text-ash">로컬 식사와 커피</span>
+      </a>
+      <a
+        href="./places.html"
+        data-nav-page="places.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">03</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Places</span>
+        </div>
+        <span class="text-xs text-ash">조용한 공간과 자연</span>
+      </a>
+      <a
+        href="./course.html"
+        data-nav-page="course.html"
+        class="flex items-baseline justify-between py-5 border-b border-limestone group"
+      >
+        <div class="flex items-baseline gap-4">
+          <span class="font-editorial text-sm text-mist">04</span>
+          <span class="font-editorial text-3xl tracking-[0.06em] text-basalt">Course</span>
+        </div>
+        <span class="text-xs text-ash">느린 하루 코스</span>
+      </a>
+    </nav>
+
+    <div class="flex items-center justify-between text-xs tracking-[0.12em] uppercase text-ash pt-6 border-t border-limestone">
+      <span>Issue 01 · Jeju City</span>
+      <span>33°30'N 126°32'E</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="pt-16 sm:pt-20">
+    <!-- 1. Editorial Page Header -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-9 pb-8 sm:pb-12">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-limestone text-[11px] tracking-[0.2em] uppercase text-ash">
+        <span>Chapter 02 — Quiet Places &amp; Walks</span>
+        <span class="hidden sm:inline">Field Notes for Slow Discovery</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pt-6 sm:pt-8 items-end">
+        <div class="lg:col-span-7">
+          <p class="font-editorial italic text-lg sm:text-xl text-moss mb-2">
+            Paths, stone alleys &amp; quiet rooms
+          </p>
+          <h1 class="font-serifkr text-3xl sm:text-5xl font-light leading-[1.32] tracking-[-0.02em] text-basalt">
+            발걸음이 느려지는,<br />
+            제주시의 길과 공간
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] text-ash leading-[1.85]">
+            바다를 끼고 걷는 산책로와 숲의 능선, 원도심의 오래된 골목과
+            작은 책방까지. 서두르지 않고 머무를 수 있는 제주시의 여백을 모았습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sticky Category Filter Bar -->
+    <section class="border-y border-limestone bg-ivory/60 sticky top-16 sm:top-20 z-30 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4 py-3.5">
+        <div role="group" aria-label="공간 카테고리 필터" class="flex flex-wrap items-center gap-5 sm:gap-7 text-xs sm:text-[13px] tracking-[0.06em]">
+          <button
+            type="button"
+            data-place-filter="all"
+            aria-pressed="true"
+            class="py-1 border-b transition-colors duration-200 focus:outline-none"
+          >
+            전체
+          </button>
+          <button
+            type="button"
+            data-place-filter="coast"
+            aria-pressed="false"
+            class="py-1 border-b transition-colors duration-200 focus:outline-none hover:text-basalt"
+          >
+            바다·해안길
+          </button>
+          <button
+            type="button"
+            data-place-filter="forest"
+            aria-pressed="false"
+            class="py-1 border-b transition-colors duration-200 focus:outline-none hover:text-basalt"
+          >
+            숲·오름
+          </button>
+          <button
+            type="button"
+            data-place-filter="shop"
+            aria-pressed="false"
+            class="py-1 border-b transition-colors duration-200 focus:outline-none hover:text-basalt"
+          >
+            서점·편집숍
+          </button>
+          <button
+            type="button"
+            data-place-filter="alley"
+            aria-pressed="false"
+            class="py-1 border-b transition-colors duration-200 focus:outline-none hover:text-basalt"
+          >
+            골목·공원
+          </button>
+        </div>
+
+        <span id="places-count" class="text-xs text-ash tracking-[0.08em]">
+          총 8곳
+        </span>
+      </div>
+    </section>
+
+    <!-- 3. Today's Walking Mood Selector -->
+    <section class="border-b border-limestone bg-stone/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 sm:py-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] tracking-[0.2em] uppercase text-moss block">Today's Mood</span>
+              <p class="font-serifkr text-sm sm:text-base text-basalt">오늘의 산책 무드</p>
+            </div>
+            <button
+              id="mood-reset"
+              type="button"
+              class="hidden text-xs text-ash underline underline-offset-4 hover:text-basalt"
+            >
+              선택 해제
+            </button>
+          </div>
+
+          <div role="group" aria-label="오늘의 산책 무드 선택" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-mood="sea"
+              aria-pressed="false"
+              class="px-3.5 py-2 text-xs border border-limestone bg-linen text-basalt hover:border-basalt transition-colors"
+            >
+              바다를 바라보고 싶은 날
+            </button>
+            <button
+              type="button"
+              data-mood="nature"
+              aria-pressed="false"
+              class="px-3.5 py-2 text-xs border border-limestone bg-linen text-basalt hover:border-basalt transition-colors"
+            >
+              초록빛 자연이 그리운 날
+            </button>
+            <button
+              type="button"
+              data-mood="book"
+              aria-pressed="false"
+              class="px-3.5 py-2 text-xs border border-limestone bg-linen text-basalt hover:border-basalt transition-colors"
+            >
+              책과 커피가 필요한 날
+            </button>
+            <button
+              type="button"
+              data-mood="alley"
+              aria-pressed="false"
+              class="px-3.5 py-2 text-xs border border-limestone bg-linen text-basalt hover:border-basalt transition-colors"
+            >
+              오래된 골목을 걷고 싶은 날
+            </button>
+          </div>
+        </div>
+
+        <p id="mood-banner" class="hidden mt-3 pt-3 border-t border-limestone/80 text-xs sm:text-sm text-moss"></p>
+      </div>
+    </section>
+
+    <!-- 4. Editorial Alternating Field Notes -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div id="places-list" class="divide-y divide-limestone">
+        <!-- Rendered dynamically from js/data.js via js/pages.js -->
+      </div>
+    </section>
+
+    <!-- 5. Walking Note & Verification Footer Band -->
+    <section class="border-t border-limestone bg-stone">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <span class="block text-[11px] tracking-[0.22em] uppercase text-moss mb-2">
+              Walking Note
+            </span>
+            <h2 class="font-serifkr text-xl sm:text-2xl font-light text-basalt">
+              제주시를 걸을 때 기억할 것
+            </h2>
+          </div>
+          <div class="lg:col-span-7 space-y-3 text-sm text-ash leading-relaxed">
+            <p>
+              해안길과 오름은 해가 진 뒤 급격히 어두워지므로 일몰 전후 시간대에 맞춰 일정을 잡는 편이 좋습니다.
+              독립서점과 편집숍은 비정기 휴무가 있을 수 있어 출발 전 운영 여부를 확인해 주세요.
+            </p>
+            <p class="text-xs text-mist">
+              * 수록된 주소, 이용시간, 접근 정보는 제주관광공사(Visit Jeju) 및 공공 관광 아카이브를 확인해 기재했습니다(최종 확인일: 2026.11.28).
+              실제 사진은 사용 권한이 확인된 이미지가 확보되는 대로 순차 반영됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Place Detail Modal -->
+  <div
+    id="place-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+  >
+    <!-- Backdrop -->
+    <div
+      id="modal-backdrop"
+      class="fixed inset-0 bg-basalt/45 backdrop-blur-sm transition-opacity"
+    ></div>
+
+    <!-- Modal Panel (Sticky Close Header + Scrollable Content) -->
+    <div class="relative z-10 w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden bg-linen border border-limestone shadow-xl">
+      <!-- Sticky Top Bar inside Modal -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-limestone bg-linen">
+        <p id="modal-header-meta" class="text-[11px] tracking-[0.18em] uppercase text-moss truncate"></p>
+        <button
+          id="modal-close"
+          type="button"
+          aria-label="상세 정보 닫기"
+          class="shrink-0 w-8 h-8 flex items-center justify-center border border-limestone text-basalt hover:bg-basalt hover:text-linen transition-colors"
+        >
+          <span aria-hidden="true" class="text-lg leading-none">×</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div id="modal-scroll-area" class="flex-1 overflow-y-auto">
+        <div id="modal-media"></div>
+
+        <div class="p-5 sm:p-8">
+          <h2 id="modal-title" class="font-serifkr text-2xl sm:text-3xl font-light text-basalt mb-2.5"></h2>
+          <p id="modal-summary" class="text-sm sm:text-[15px] text-ash leading-[1.8] mb-4"></p>
+
+          <div id="modal-tags" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+          <!-- Map Action Buttons -->
+          <div class="flex flex-wrap gap-2.5 mb-6">
+            <a
+              id="modal-naver-map"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 border border-limestone bg-ivory text-xs tracking-[0.06em] text-basalt hover:border-basalt transition-colors"
+            >
+              <span>네이버지도에서 보기</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              id="modal-kakao-map"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 border border-limestone bg-ivory text-xs tracking-[0.06em] text-basalt hover:border-basalt transition-colors"
+            >
+              <span>카카오맵에서 보기</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <dl class="divide-y divide-limestone border-y border-limestone text-sm">
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">주소</dt>
+              <dd id="modal-address" class="sm:col-span-9 text-basalt"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">이용시간</dt>
+              <dd id="modal-hours" class="sm:col-span-9 text-basalt"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">접근 방법</dt>
+              <dd id="modal-access" class="sm:col-span-9 text-basalt"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">추천 체류 시간</dt>
+              <dd id="modal-stay" class="sm:col-span-9 text-basalt"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">추천 시간대</dt>
+              <dd id="modal-time" class="sm:col-span-9 text-moss"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">최종 확인</dt>
+              <dd id="modal-checked" class="sm:col-span-9 text-xs text-ash"></dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+              <dt class="sm:col-span-3 text-xs tracking-[0.12em] uppercase text-mist">출처</dt>
+              <dd id="modal-sources" class="sm:col-span-9 flex flex-wrap items-center"></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Footer -->
+  <footer class="border-t border-limestone bg-linen">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-limestone">
+        <div class="md:col-span-6">
+          <a href="./index.html" class="font-editorial text-xl tracking-[0.14em] text-basalt">
+            JEJU, SLOWLY
+          </a>
+          <p class="mt-3 text-sm text-ash max-w-sm leading-relaxed">
+            제주시를 처음 방문하는 여행자를 위한 조용하고 감각적인 로컬 아카이브.
+            일상과 자연, 음식과 여백을 기록합니다.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-mist mb-4">Pages</p>
+          <ul class="space-y-2.5 text-sm text-ash">
+            <li><a href="./index.html" class="hover:text-basalt transition-colors">Home — 제주시의 결</a></li>
+            <li><a href="./food.html" class="hover:text-basalt transition-colors">Food — 로컬 식사와 커피</a></li>
+            <li><a href="./places.html" class="hover:text-basalt transition-colors">Places — 공간과 자연</a></li>
+            <li><a href="./course.html" class="hover:text-basalt transition-colors">Course — 느린 하루 코스</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-mist mb-4">Archive Info</p>
+          <ul class="space-y-2 text-sm text-ash">
+            <li>Jeju City, South Korea</li>
+            <li>Issue 01 · Local Edition</li>
+            <li class="text-xs text-mist pt-1">33°30'N 126°32'E</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-mist">
+        <p>© <span data-current-year>2026</span> JEJU, SLOWLY. All rights reserved.</p>
+        <p class="font-editorial italic text-sm">Slow down, stay present.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./js/common.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/pages.js"></script>
+</body>
+</html>
